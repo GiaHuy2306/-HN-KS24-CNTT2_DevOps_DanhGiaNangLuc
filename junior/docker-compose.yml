@@ -23,6 +23,7 @@ services:
   shop:
     build: ../app
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       SERVER_PORT: "9090"
       DB_HOST: db

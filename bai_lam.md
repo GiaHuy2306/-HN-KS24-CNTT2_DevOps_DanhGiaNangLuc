@@ -23,6 +23,7 @@ Repository:
 
 - Workflow cũ chỉ chạy khi published release, thiếu quyền `packages: write`, và cấu hình `push: false` nên không đẩy image. Đổi trigger sang tag `phat-hanh-*`, chạy test trước build, đăng nhập GHCR bằng `GITHUB_TOKEN`, rồi đẩy tag phiên bản và `latest`. Build arg `APP_VERSION` lấy từ tên tag. Lần chạy đầu báo tên image không hợp lệ vì owner GitHub có chữ hoa; thêm bước chuyển `GITHUB_REPOSITORY_OWNER` thành chữ thường trước khi tạo tên image.
 - Kiểm tra cần thực hiện trên GitHub: push tag `phat-hanh-*`, xác nhận Actions xanh, sau đó đặt package ở chế độ Public trong GitHub Packages và kéo/chạy image.
+- Mục nâng cao: `junior/docker-compose.yml` chỉ publish cổng của `web`, đặt restart policy cho cả ba dịch vụ, giới hạn `shop` ở 512 MB; release đẩy cả tag phiên bản và `latest`, đồng thời đặt `APP_VERSION` theo tag.
 
 ### Nhật ký dùng AI
 
