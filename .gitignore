@@ -8,3 +8,7 @@ build/
 .vscode/
 .DS_Store
 *.log
+
+# Local environment files may contain credentials. Keep example templates tracked.
+.env*
+!.env.example
